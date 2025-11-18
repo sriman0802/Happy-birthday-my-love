@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday, My Angel 💙</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* Your picture as the background */
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== Floating hearts (big) ===== */
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart-particle {
+      position: absolute;
+      font-size: 2.6rem;
+      color: #ff7aa2;
+      opacity: 0;
+      animation: floatUp 3.4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-80px) scale(1.2);
+      }
+      100% {
+        transform: translateY(-170px) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ===== Main card ===== */
+
+    .scrapbook {
+      position: relative;
+      background: rgba(255, 255, 255, 0.7); /* transparent */
+      padding: 2.5rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      border: 2px solid rgba(163, 196, 243, 0.9);
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+
+    /* masking tape - light yellow + “crumpled” gradient */
+    .tape {
+      position: absolute;
+      width: 110px;
+      height: 30px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.7) 0%,
+        rgba(255, 245, 160, 0.95) 40%,
+        rgba(255, 255, 210, 0.9) 70%,
+        rgba(255, 245, 160, 0.95) 100%
+      );
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      top: -16px;
+      left: 16%;
+      transform: rotate(-7deg);
+    }
+
+    .tape.right {
+      left: auto;
+      right: 16%;
+      transform: rotate(6deg);
+    }
+
+    .tape::before,
+    .tape::after {
+      content: "";
+      position: absolute;
+      inset: 4px 6px;
+      border-radius: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      border-bottom: 1px solid rgba(230, 190, 80, 0.7);
+      opacity: 0.7;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+      color: #2563eb;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+
+    .tap-button {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      background: #ff7aa2;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 6px 15px rgba(255, 122, 162, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .tap-button:hover {
+      background: #ff5f8e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 122, 162, 0.55);
+    }
+
+    .tap-button:active {
+      transform: translateY(0);
+      box-shadow: 0 5px 12px rgba(255, 122, 162, 0.4);
+    }
+
+    /* ===== Letter with “thread” and slightly crumpled look ===== */
+
+    .letter {
+      margin-top: 2.1rem;
+      padding: 1.4rem 1.5rem;
+      background: #fef9c3;
+      border-radius: 20px;
+      border: 2px dashed #f59e0b;  /* outer thread */
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18);
+      font-size: 0.98rem;
+      color: #1f2933;
+      line-height: 1.7;
+      text-align: left;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateY(10px) rotate(-0.5deg); /* very slight “crumple” angle */
+      position: relative;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.5), transparent 55%),
+                        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.35), transparent 55%);
+    }
+
+    .letter.visible {
+      max-height: 700px;
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    /* pencil in the corner */
+    .letter::before {
+      content: "✏️";
+      position: absolute;
+      top: -18px;
+      left: 12px;
+      font-size: 1.2rem;
+    }
+
+    /* inner stitched thread */
+    .letter::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 16px;
+      border: 2px dotted #facc15;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scrapbook">
+    <div class="tape"></div>
+    <div class="tape right"></div>
+
+    <h1>hi my baby, happy birthday my angel</h1>
+    <p class="subtitle">i hope this makes you smile my sweetheart 💙</p>
+
+    <button class="tap-button" id="heart-btn">tap me</button>
+
+    <div class="letter" id="letter">
+      <p>
+        Happy 21st birthday my sweet angel! I'm so incredibly excited that my sweet boy is turning 21.
+        More importantly like I said before baby this is my chance to celebrate and appreciate you,
+        for all that you are to me and how much you mean to me.
+      </p>
+      <br>
+      <p>
+        I'm going to keep it short here, but I love you so so so much Aman. You are the love of my life,
+        my best friend and my life partner all rounded up into this handsome, kind and amazing human being.
+      </p>
+      <br>
+      <p>
+        Happy birthday my angel. Mwah &lt;3
+      </p>
+    </div>
+  </div>
+
+  <!-- heart particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- music - put song.mp3 in the same folder -->
+  <audio id="bg-music" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    const heartBtn = document.getElementById('heart-btn');
+    const letter = document.getElementById('letter');
+    const particles = document.getElementById('particles');
+    const music = document.getElementById('bg-music');
+
+    let heartsInterval = null;
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.classList.add('heart-particle');
+      heart.textContent = '❤';
+
+      const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+      const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+
+      const startX = Math.random() * vw;
+      const startY = vh - 40 + Math.random() * 20;
+
+      heart.style.left = startX + 'px';
+      heart.style.top = startY + 'px';
+
+      particles.appendChild(heart);
+
+      heart.addEventListener('animationend', () => {
+        particles.removeChild(heart);
+      });
+    }
+
+    function startHearts() {
+      if (heartsInterval !== null) return;
+      heartsInterval = setInterval(createHeart, 300);
+    }
+
+    function stopHearts() {
+      if (heartsInterval !== null) {
+        clearInterval(heartsInterval);
+        heartsInterval = null;
+      }
+      particles.innerHTML = '';
+    }
+
+    function playMusic() {
+      if (!music) return;
+      music.currentTime = 0; // start from beginning each time you open
+      music.play().catch(() => {
+        // ignore autoplay errors; browser just won't play if it blocks it
+      });
+    }
+
+    function pauseMusic() {
+      if (!music) return;
+      music.pause();
+    }
+
+    heartBtn.addEventListener('click', () => {
+      const showing = letter.classList.contains('visible');
+      if (showing) {
+        letter.classList.remove('visible');
+        stopHearts();
+        pauseMusic();
+      } else {
+        letter.classList.add('visible');
+        startHearts();
+        playMusic();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
